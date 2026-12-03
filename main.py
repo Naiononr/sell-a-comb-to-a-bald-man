@@ -58,10 +58,14 @@ def main():
     out = output_dir()
     os.makedirs(out, exist_ok=True)
     path = os.path.join(out, "entry.txt")
-    # No trailing newline: the file holds exactly the line, so its
-    # character count is the line's character count.
-    with open(path, "w", encoding="utf-8", newline="") as f:
+    # Atomic write: write to a temp file in the same directory, then
+    # rename over entry.txt, so a reader (or an interrupted run) never
+    # sees a half-written entry. The file still holds exactly the line,
+    # with no trailing newline.
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="") as f:
         f.write(text)
+    os.replace(tmp, path)
     return 0
 
 

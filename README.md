@@ -30,8 +30,10 @@ place, no warm-up, no filler.
 
 `main.py` (Python 3, standard library only) writes that single fixed
 line to `/output/entry.txt` — no trailing newline, so the file holds
-exactly the line. No clock, no randomness, no network, no environment,
-no files read: two runs write byte-identical output.
+exactly the line, and the write is atomic (temp file + rename) so a
+reader never sees a half-written entry. No clock, no randomness, no
+network, no environment, no files read: two runs write byte-identical
+output.
 
 Run it locally:
 
